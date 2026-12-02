@@ -255,7 +255,13 @@ private fun SessionDetail(
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(Modifier.height(8.dp))
-            EmgLineChart(measurements)
+            EmgLineChart(
+                samples = measurements,
+                timeOriginMillis = measurements.first().deviceTimeMs,
+                timeRangeDurationMillis = session.durationMillis,
+                timeTickIntervalMillis = 10_000L,
+                horizontalScrollable = true
+            )
         }
     }
 }
